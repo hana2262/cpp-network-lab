@@ -10,7 +10,7 @@
 
 N01 只建立连接，不收发应用数据。事件循环、协程、多线程与 RPC 属于后续目标，见 [开发路线](docs/roadmap.md)。
 
-已完成 [N02：Echo Server 与循环收发](docs/tasks/N02.md)：同一连接上的三轮收发与回显展示通过实际联调、学习者双终端观察和必要理解核验。当前主工程为这一版本，已有部分读写与 SIGPIPE 处理，允许用 Ctrl+C 结束。尚无持续维护的自动化测试或 CI。
+已完成 [N02：Echo Server 与循环收发](docs/tasks/N02.md)：同一连接上的三轮收发与回显展示通过实际联调、学习者双终端观察和必要理解核验。已完成 [N03：字节流、半关闭与首次轻量重构](docs/tasks/N03.md)：通过辅助实验理解通信边界与单连接阻塞局限，提取 errif 与 send_all，两端保持多轮回显。当前主工程与 N03 快照一致，已有部分读写与 SIGPIPE 处理，允许用 Ctrl+C 结束。尚无持续维护的自动化测试或 CI。
 
 ## 开始使用
 
@@ -47,17 +47,20 @@ cpp-network-lab/
 ├── README.md                 项目介绍与运行入口
 ├── src/                     当前唯一主工程
 │   ├── server.cpp
-│   └── client.cpp
+│   ├── client.cpp
+│   ├── util.h
+│   └── util.cpp
 ├── HISTORY/                 冻结的阶段源码与独立 CMakeLists.txt
 │   ├── N01/                 建立一次连接
-│   └── N02/                 同一连接多轮回显
+│   ├── N02/                 同一连接多轮回显
+│   └── N03/                 字节流实验与公共工具提取
 └── docs/
     ├── tasks/               任务与成果说明
     ├── roadmap.md           开发路线
     └── references.md        参考来源与取舍
 ```
 
-`src/` 持续演进；`HISTORY/` 保存后不参与常规功能修改。根工程默认只构建当前实现，历史版本的独立构建命令见 [N01](docs/tasks/N01.md) 和 [N02](docs/tasks/N02.md)。`exercises/` 仅在需要独立知识实验时创建。Git 保存连续变更，快照用于对照阶段演进。
+`src/` 持续演进；`HISTORY/` 保存后不参与常规功能修改。根工程默认只构建当前实现，历史版本的功能与独立构建命令见 [N01 快照](HISTORY/N01/README.md)、[N02 快照](HISTORY/N02/README.md) 和 [N03 快照](HISTORY/N03/README.md)，详细学习与验证记录见对应任务页。`exercises/` 仅在需要独立知识实验时创建。Git 保存连续变更，快照用于对照阶段演进。
 
 ## 参考与协作
 
