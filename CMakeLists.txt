@@ -6,8 +6,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-add_executable(connect_server exercises/n01-connect/server.cpp)
-add_executable(connect_client exercises/n01-connect/client.cpp)
+add_executable(echo_server src/server.cpp)
+add_executable(echo_client src/client.cpp)
 
-target_compile_options(connect_server PRIVATE -Wall -Wextra -Wpedantic)
-target_compile_options(connect_client PRIVATE -Wall -Wextra -Wpedantic)
+target_compile_options(echo_server PRIVATE -Wall -Wextra -Wpedantic)
+target_compile_options(echo_client PRIVATE -Wall -Wextra -Wpedantic)
