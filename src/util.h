@@ -7,4 +7,6 @@ void errif(bool condition, const char* message);
 
 void send_all(int fd, const char* data, std::size_t length);
 
+void set_nonblocking(int fd);
+
 #endif

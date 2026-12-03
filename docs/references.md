@@ -25,6 +25,8 @@
 
 本次补读的 [根 README](https://github.com/Airi-dynamic/Airi-Cpp-Server-Lib/blob/c4959435b90408ca49623839f3ae03acfc11c330/README.md) 区分主工程与历史快照；[Day02 日志](https://github.com/Airi-dynamic/Airi-Cpp-Server-Lib/blob/c4959435b90408ca49623839f3ae03acfc11c330/dev-log/day02-Echo循环与错误检查宏.md) 说明抽取 errif 是为了减少重复报错对主流程的干扰，[Day03 日志](https://github.com/Airi-dynamic/Airi-Cpp-Server-Lib/blob/c4959435b90408ca49623839f3ae03acfc11c330/dev-log/day03-IO多路复用.md) 从单连接阻塞引出多路复用。[Day02 快照 README](https://github.com/Airi-dynamic/Airi-Cpp-Server-Lib/blob/c4959435b90408ca49623839f3ae03acfc11c330/HISTORY/day02/README.md) 提供功能、目录和构建运行入口。本项目借鉴这种简洁入口，详细实验仍放任务页；不据日志直接采纳全部实现或性能表述。
 
+N04 沿用上述阶段对照，从 N03 的多客户端等待实验出发，采用先 LT、再非阻塞循环接入与读取、最后 ET 的顺序。结合 Day03 的事件循环和 Day04 的职责拆分，当前保留简单函数与直接分派，不提前复制类体系。非阻塞发送受阻已通过辅助实验观察，完整待发送缓冲区留待后续演进；本阶段结果与源码归档见 [N04](tasks/N04.md)。
+
 ## 格式与文档依据
 
 2026-11-26 核对以下公开内容：

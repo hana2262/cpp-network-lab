@@ -4,6 +4,7 @@
 #include <cstdlib>
 #include <iostream>
 #include <sys/socket.h>
+#include <fcntl.h>
 
 void errif(bool condition, const char* message) {
     if (condition) {
@@ -26,4 +27,11 @@ void send_all(int fd, const char* data, std::size_t length) {
             std::exit(EXIT_FAILURE);
         }
     }
+}
+
+void set_nonblocking(int fd) {
+    int flags = fcntl(fd, F_GETFL);
+    errif(flags == -1, "fcntl");
+    flags = flags | O_NONBLOCK;
+    errif(fcntl(fd, F_SETFL, flags) == -1, "fcntl");
 }
